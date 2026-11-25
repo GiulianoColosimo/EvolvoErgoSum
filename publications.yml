@@ -265,7 +265,11 @@ in_progress:
   title: 'Eighty days apart: intrinsic allochrony masks adaptive trade-offs between competition and survival
     in endangered rock iguanas'
   venue: '*Ecology and Evolution*'
-  status: ready for submission
+  status: in preparation
+- authors: 'Dykema, Z., **Colosimo, G.**, Gerber, G. P., Welch, M. E.'
+  title: 'Genetic perspectives on four successful conservation translocations of the Turks and Caicos rock iguana (*Cyclura carinata*)'
+  venue: '*Conservation Genetics*'
+  status: in preparation
 - authors: Downes, J., Garizio, L., Campeiro, G., Suter, S., Zemp, C., Gentile, G., & **Colosimo, G.**
   title: Using terrestrial laser scanning to characterize the habitat structure of the critically endangered
     Galápagos pink land iguana
@@ -273,13 +277,17 @@ in_progress:
   status: in preparation
 - authors: '**Colosimo, G.**'
   title: 'Amphibians and reptiles track warming upslope: an open-data climate-velocity framework demonstrated on the Italian herpetofauna'
-  venue: '*Ecography*'
+  venue: ''
   status: in preparation
 - authors: 'Ziantona, S., D Andrea, M. M., Gentile, G., **Colosimo, G.**'
   title: 'Acquired antimicrobial resistance in cloacal Enterobacterales of the Endangered Turks and Caicos rock iguana (*Cyclura carinata*)'
-  venue: 'Journal of Wildlife Diseases'
+  venue: '*Journal of Wildlife Diseases*'
   status: in preparation
 - authors: 'Benedict, W.M., Troan, B. V., Flower, J., Gentile, G., **Colosimo, G.**, Sevilla, C., Lewbart, G.'
   title: 'Trombiculid Mite Associated Dermatitis in a Galapagos Pink Iguana (*Conolophus marthae*).'
   venue: ''
+  status: in preparation
+- authors: 'Paradiso, C., **Colosimo, G.**, et al.'
+  title: 'A tale of two volcanoes: ancient DNA traces the Galápagos pink land iguana back to Sierra Negra'
+  venue: '*PNAS - brief report*'
   status: in preparation
