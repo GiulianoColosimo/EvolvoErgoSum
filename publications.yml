@@ -211,6 +211,11 @@ datasets:
 # and set `venue` to '*Zenodo*' (add the version, e.g. '*Zenodo*, v1.0.0').
 # Keep using the CONCEPT DOI, which always resolves to the newest version.
 # ---------------------------------------------------------------------------
+- authors: '**Colosimo, G.**, van den Burg, M. P.'
+  title: 'R code for "A constructive reanalysis of island climatic and geographical influences on body size in the Lesser Antillean iguana: a cautionary tale as the unit of analysis matters"'
+  venue: '*Zenodo*'
+  status: 10.5281/zenodo.24718882
+
 - authors: '**Colosimo, G.**, Gargano, M., Waters, G., & Gerber, G. P.'
   title: Quantifying endemic island species recovery following cat eradication
   venue: To be deposited in *Zenodo*
