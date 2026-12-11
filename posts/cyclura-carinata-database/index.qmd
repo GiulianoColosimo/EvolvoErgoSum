@@ -215,7 +215,7 @@ goes in in two passes.
 First you upload the `records` sheet. Each new capture also gets its row in the
 other five capture sheets, carrying every shared value the file provided, plus a
 sample record where the rule above applies. Ten new captures become ten rows in
-`records`, ten in each of the other five sheets, and up to ten sample records — one
+`records`, ten in each of the other five sheets, and up to ten sample records, one
 transaction, one undo.
 
 Then you upload each of the other sheets, holding `record` plus that sheet's own
@@ -224,7 +224,7 @@ duplicated. Blank cells in the file never blank out data already there, and the
 preview tells you how many cells each row would fill and how many it would replace
 with a different value.
 
-Two guards are on by default. **Only rows whose record already has a capture** —
+Two guards are on by default. **Only rows whose record already has a capture**, 
 because a mistyped record number would otherwise insert a row no capture points at,
 and since the joined view starts from `records`, such a row is invisible everywhere
 in the app except the raw Tables tab. And **no automatic id numbering** on those five
