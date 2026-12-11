@@ -231,7 +231,7 @@ in_review:
 - authors: '**Colosimo, G.**, Gargano, M., Waters, G., & Gerber, G. P.'
   title: Quantifying endemic island species recovery following cat eradication
   venue: '*Animal Conservation* - 4593528'
-  status: under review
+  status: minor revisions
 - authors: Gentile, G., **Colosimo, G.**, Gerber, G. P., Sevilla, C., & Lewbart, G. A.
   title: 'The Pink Land Iguana (*Conolophus marthae* Gentile and Snell, 2009): a high-altitude, high-priority,
     highly endangered species'
@@ -266,6 +266,10 @@ in_review:
   venue: '*Oecologia* - OECO-D-26-00698'
   status: under review
 in_progress:
+- authors: 'Wehsener, J. W., Alberts, A. C., Iverson, J. B., Knapp, C. R., Gerber, G. P., **Colosimo, G.**, Pasachnik, S. A., Mitchell, B. E., & Welch, M. E.'
+  title: 'Movement ecology of West Indian rock iguanas: a systematic review'
+  venue: '*Movement Ecology*'
+  status: in preparation
 - authors: '**Colosimo, G.**, Gargano, M., Gerber, G. P., Carreras De León, R., & Pasachnik, S. A.'
   title: 'Eighty days apart: intrinsic allochrony masks adaptive trade-offs between competition and survival
     in endangered rock iguanas'
@@ -296,3 +300,8 @@ in_progress:
   title: 'A tale of two volcanoes: ancient DNA traces the Galápagos pink land iguana back to Sierra Negra'
   venue: '*PNAS - brief report*'
   status: in preparation
+- authors: 'Dykema, Z., **Colosimo, G.**, Gerber, G. P., Welch, M. E.'
+  title: 'Quantifying losses of genomic variation using a RADseq approach in serially bottlenecked populations of *Cyclura pinguis*, the critically endangered Anegada rock iguana.'
+  venue: '*Molecular Ecology*'
+  status: in preparation
+  

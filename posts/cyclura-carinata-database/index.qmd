@@ -1,0 +1,308 @@
+---
+title: "Thirty years of *Cyclura carinata* records, finally online"
+description: "What is in the Turks and Caicos rock iguana master database, how it became a Shiny application on a PostgreSQL server, and what is still wrong with the data."
+author:
+  - name: Giuliano Colosimo
+    url: 
+date: "2026-12-03"
+categories: ["R", "Shiny", "Databases", "Cyclura", "Turks and Caicos", "Conservation"]
+image: overview.png
+format: 
+  html:
+    toc: true
+engine: knitr
+bibliography: ../../comprehensive_database.bib
+csl: ../../evolutionary-ecology-research.csl
+citation_package: biblatex
+citecolor: "red"
+---
+
+For most of the past thirty years, nearly everything we know about the Turks and
+Caicos Rock Iguana (*Cyclura carinata*) as a marked population has lived in a
+single Excel workbook. One sheet per table, fifteen sheets, a column called
+`time_hh:mm`, and `\N` in every cell where a value was missing.
+
+That workbook has done remarkable service. It has fed papers, permits, theses and
+grant reports. But it is a single file that lives in one person's computer/cloud server, which
+means that at any given moment there are several slightly different versions of the
+truth, nobody can tell you who changed what, and adding a field season involves
+pasting rows into six sheets by hand and hoping you got the row numbers right.
+
+It is now a database with a web front end, people sign in with their own accounts,
+and every change is recorded and can be undone. This post is about what is in it,
+how it was built, and what is still wrong with the data (or, the part most database posts leave out).
+
+## The animal, briefly
+
+*Cyclura carinata* is endemic to the Turks and Caicos Islands, and once occupied
+almost every cay in the archipelago. Development and introduced mammals (cats,
+dogs, rats, donkeys, pigs) extirpated it from roughly 95% of that range
+[@Gerber2007], and in 2004 it was listed as Critically Endangered
+[@Gerber2004a]. Years of work by local institutions and an international group of
+researchers and volunteers earned it a down-listing to Endangered [@Gerber2020];
+the only population outside the archipelago, on Booby Cay in The Bahamas, turns
+out to be the result of a past introduction [@Welch2017].
+
+I have written here before about [moving animals between
+cays](../translocation/index.qmd) as one of the tools that made that possible.
+Every one of those animals is a row in what follows.
+
+## What is in it
+
+Fifteen tables, and about 3 MB of data. The numbers below were taken from the live
+database on 12 October 2026.
+
+| Sheet | Rows | Columns | Holds |
+|---|---:|---:|---|
+| `records` | 3,319 | 15 | One row per capture event: date, time, island, locale, PIT, field and sample ids, age, new or recapture |
+| `records_morpho` | 3,319 | 29 | Measurements for that capture: SVL, mass, tail, head, scales, missing toes, temperatures |
+| `records_GPS` | 3,319 | 9 | Position of the capture, where one was taken |
+| `records_blood_details` | 3,319 | 18 | Blood draw: vials, times, volumes |
+| `records_blood_chemistry` | 3,319 | 38 | Electrolytes, metabolites, minerals |
+| `records_log_details` | 3,319 | 10 | Who recorded and entered it |
+| `samples_db` | 2,303 | 10 | One row per genetic sample |
+| `genotype_microsatellites` | 2,209 | 54 | 24 loci, two alleles each |
+| `genotype_mtDNA` | 2,209 | 8 | ND4 sequence and haplotype (not yet filled in) |
+| `islands` | 76 | 28 | Every cay: position, area, iguana presence and abundance, invasive species |
+| `transects` | 11,997 | 14 | Individual sightings along transects |
+| `transects_metadata` | 137 | 15 | One row per transect walk: effort, weather, totals |
+| `dead` | 258 | 14 | Mortality records |
+| `agents` | 35 | 13 | People who collected or entered data |
+| `beads_color_code` | 8 | 3 | Bead colour codes used for field marking |
+
+In one sentence: **3,319 captures of 2,131 individually marked animals, on 21
+islands, between 1995 and 2025.** Of those captures, 3,031 carry a snout–vent
+length, 900 a GPS position, and 166 a full blood chemistry panel (the database has since been updated, so the numbers may have changed a bit, but you get the overall picture).
+
+The structure is worth a paragraph, because it shapes everything else. A single
+capture event is not one row...it is **six** rows, one in each of the `records*`
+sheets, tied together by a number called `record`. The sheets were split that way
+so each would be readable on its own, which is a perfectly sensible thing to do in
+a spreadsheet and a nuisance in every other context. Three other keys matter:
+`pit` is the PIT tag, which follows the same animal across recaptures; `sample_id`
+links a capture to its genetic sample and on to the genotype tables; and `island`
+points at `islands$island_name`.
+
+![The Overview tab: totals, captures per year and per island, and a sampling-effort heatmap. Thirty years of field seasons in one picture. The screenshot was taken in December 2026.](./overview.png)
+
+## What the app does
+
+It is a Shiny application of about 4,600 lines of R across nineteen module files,
+with another 2,200 in command-line tools and tests. One tab per thing you might
+want to do. This application was built with help from Claude (Opus 5.5). The data model, the rules described and the decisions about what the database should do and don't are mine; what the model contributed was speed in turning them into working R, a second opinion when a rule turned out to be wrong, and help in connecting all the dots.
+
+**Captures** is the six capture sheets joined into one wide table, with filters for
+island, locale, year, sex, age and capture type, plus a text search. Clicking a row
+opens the record pop-up: the same capture shown as six editable tabs, which is the
+first time anyone has been able to see all of a capture at once.
+
+![Filtering the capture events. The six sheets arrive already joined, one row per capture. The screenshot was taken in December 2026.](./captures.png)
+
+**Individuals** follows a PIT tag instead of a capture: the whole capture history of
+one animal, its SVL and mass over time, where it was found, which samples came from
+it, and its microsatellite genotype. This is the view I wanted most and never had.
+
+![Everything recorded for one animal, assembled from six sheets and three more tables. The screenshot was taken in December 2026.](./individuals.png)
+
+**Look up** is the one tab that exists because of a specific annoyance. You come
+back from the field with a list of sample numbers and you want to know what was
+recorded for those exact captures. The useful part is not the matching; it is
+refusing to collapse four quite different answers into one blank cell. The
+identifier might appear in no capture at all; it might be there but not on that
+date; it might match perfectly and the value simply was never recorded; or the row
+of your file might not have been readable in the first place. Every row of the
+uploaded list comes back, in its original order, saying which of those happened. A
+lookup that answers "no value" to all four is wrong while looking as though it
+worked.
+
+The rest: **Map** draws islands with their invasive species, GPS-located captures,
+mortality records and transect sightings; **Plots** is a small plot builder over the
+joined captures or any single table; **Tables** gives you any sheet as a spreadsheet
+with per-column filters and in-place editing; **Database** does export, import,
+backups, the change log and undo; and **People**, administrators only, handles
+accounts, roles and the access log.
+
+## Reading the workbook
+
+Importing a thirty-year-old Excel export is where most of the interesting decisions
+were made, and all of them live in one function, `infer_column()`, so that every
+import makes the same ones.
+
+- **`\N` and empty cells become empty values.** That marker is a MySQL artefact. On
+  export back to Excel you can ask for it again, so the archival copy stays
+  byte-comparable.
+- **Dates become `YYYY-MM-DD` text.** Excel stores a date as days since 1899-12-30,
+  and several columns held the raw numbers. Anything above 10,000 is read as a date, so a stray year like `2019` sitting in a date column is
+  not silently reinterpreted as 1905.
+- **Times become `HH:MM`**, kept as a fraction of a day by Excel. Seconds survive
+  only in the columns that genuinely use them, such as the transect clock.
+- **Numbers become numbers, unless that would destroy the value.** Anything with a
+  leading zero, or a digit string longer than 15 characters, stays text. This is the
+  rule that keeps PIT tags like `0627-CA48` and field ids like `1F` intact, and it
+  is not optional: Excel will happily turn a tag into a float and eat its leading
+  zero, which I have had to undo more than once.
+- **Column names are kept exactly as they were**, awkwardness included, so that
+  anyone who knows the workbook still recognises the database.
+- **Every table gets a hidden `row_uid`**, so a row can be addressed even when its
+  own id is duplicated or missing.
+
+Exporting to Excel and importing again reproduces the data exactly. There is a test
+for that, because an import routine you cannot round-trip is a rumour, not a
+pipeline.
+
+## Keeping six sheets in agreement
+
+Several columns appear in more than one capture sheet: `pit`, `field_id`,
+`sample_id`, the date, the time, `island`, `locale`, `sex`. In the workbook, filling
+one of them in left the other five blank, and over thirty years that has happened a
+great deal.
+
+So when a value is written anywhere, the app copies it into the rows of the same
+`record` in the other sheets, under four rules:
+
+1. **Empty cells only.** A value already recorded is *never* overwritten.
+2. **Any direction.** An edit in any sheet reaches the others. `sex` has to work
+   this way, because it lives in `records_morpho` and `records_blood_chemistry` and
+   not in `records` at all, so a records-first rule could not carry it.
+3. **Same transaction, same undo.** The copies are written with the edit that caused
+   them and logged in the same batch, so one undo reverts the lot. In the change log
+   their action is `propagate` rather than `update`, so a value the app filled can
+   always be told from one a person typed.
+4. **If one batch would give two different values** for the same cell, neither is
+   copied and the app says so.
+
+Three shared names are deliberately left out of this. `record` is the key itself, and
+re-keying a capture quietly is not propagation's business. `update_yyyy_mm_dd` is
+per-row bookkeeping. And `notes` means something different in every sheet:
+`records.notes` holds capture observations, `records_blood_details.notes` holds tube
+and plasma remarks — so treating them as the same field would have written capture
+notes into 2,761 blood-detail cells. That one was caught by looking at the number
+before trusting the idea, which I recommend as a general practice.
+
+Where two sheets hold genuinely *different* values, propagation does nothing at all.
+The record pop-up shows them side by side with a **Make these agree** button: you
+decide which is right, and that is the only thing in the app that overwrites, and
+only when asked.
+
+## A sample belongs to the animal, not the capture
+
+This took me an embarrassingly long time to state properly, and once stated it
+settled half a dozen design questions.
+
+One `sample_id` is shared by an animal's first capture and every later recapture of
+it. Sample 1 belongs to records 1, 277, 411, 517, 712 and 904, of which only record
+1 is a new capture. So when a file of captures is uploaded, a genetic sample record
+is created for each **new** capture that does not already have one, and recaptures
+create nothing — they refer to the sample their first capture made.
+
+A new capture arriving without a sample number is given the next free one, taken as
+the maximum across both `records` and `samples_db`, because a number can be written
+on a data sheet before its sample record exists. The number is then propagated into
+all five sibling rows, so the sheet you upload need not carry sample numbers at all.
+It is worked out when the preview is drawn and checked again when you press Append,
+so two people uploading at the same time cannot be handed the same number.
+
+The reassuring part is that this is not a new convention imposed on old data: all
+2,053 new captures with a sample number have a sample record, all 46 without one
+have none, and the 2,303 distinct sample numbers in `records` match the 2,303 rows
+of `samples_db` exactly.
+
+## Adding a field season
+
+The upload dialog is built around the shape the data actually arrive in. A season
+goes in in two passes.
+
+First you upload the `records` sheet. Each new capture also gets its row in the
+other five capture sheets, carrying every shared value the file provided, plus a
+sample record where the rule above applies. Ten new captures become ten rows in
+`records`, ten in each of the other five sheets, and up to ten sample records — one
+transaction, one undo.
+
+Then you upload each of the other sheets, holding `record` plus that sheet's own
+variables. The rows created in the first pass are *filled in* rather than
+duplicated. Blank cells in the file never blank out data already there, and the
+preview tells you how many cells each row would fill and how many it would replace
+with a different value.
+
+Two guards are on by default. **Only rows whose record already has a capture** —
+because a mistyped record number would otherwise insert a row no capture points at,
+and since the joined view starts from `records`, such a row is invisible everywhere
+in the app except the raw Tables tab. And **no automatic id numbering** on those five
+sheets, where inventing a record number would be inventing a capture.
+
+Columns are matched by header name in any order and you can correct the matching by
+hand; commas or semicolons, `,` or `.` as decimal mark, ISO dates and Excel date
+numbers are all accepted; every value is checked against its column type before
+anything is written, and if any value in a save is invalid, nothing is saved. The
+whole upload is one entry in the change log, so one undo removes all of it.
+
+## Putting it online
+
+The app runs in two halves, set up separately, which is the arrangement that makes
+the rest tractable.
+
+**The data** are in PostgreSQL, currently on [Neon](https://neon.com)'s free tier(
+3 MB of iguanas is not a demanding tenant). The project sits in an EU region on
+purpose: the `agents` table holds collaborators' names, emails and phone numbers.
+
+**The app** is on Posit Connect Cloud. Connect can build straight from GitHub, but
+only from a public repository, and I wanted the code private for now, so it is
+published from my own machine instead: the files are uploaded directly and GitHub
+is not involved. The deploy script sends only files tracked by git and refuses to
+run if anything data-like or secret has crept in among them. The workbook, the local
+working database and `.Renviron` are all excluded, so no data and no passwords are
+ever published.
+
+Which database the app uses is decided **entirely by environment variables**. That
+single decision is why the same code runs against a SQLite file on my laptop and
+against PostgreSQL on the server, why the development loop is "pull the live data
+down, run locally on the copy, test, publish", and why moving to a lab server later
+will mean changing two variables and copying the data across rather than rewriting
+anything.
+
+Accounts are per person, with three roles: viewers browse, map, plot and export;
+editors may also change and upload data; administrators may also import a workbook,
+undo and manage people. Roles are enforced on the server, not just in the interface,
+so a read-only account cannot write even if someone tampers with the page. Passwords
+are stored as salted hashes (nobody, including me, can read them) and an account
+locks for ten minutes after eight failed attempts. Sign-ins, failed attempts,
+password changes and every data change are logged with the person's name, and the
+first sign-in of each day mails me a summary of the day before.
+
+On the free plan the address itself is public, but the app shows nothing except a
+sign-in box, and only accounts that exist in the database get past it. Given that
+rock iguanas are a target of the illegal reptile trade, new accounts get the viewer
+role by default and the address goes to collaborators rather than onto this page. If
+you work on this species and want access, my [contact
+details](../../contacts.qmd) are a click away.
+
+## What is still wrong with the data
+
+A database post that stops here would be telling you half the story. Putting thirty
+years of records under validation does not clean them; it makes visible exactly how
+dirty they are, which is both the point and the uncomfortable part. I am currently working to fix all the issues that I am finding as I navigate through the data (for example, individuals scored with different sex).
+
+## Where this goes next
+
+The data model is now stable enough that the analyses can stop beginning with
+twenty minutes of spreadsheet wrangling. `build_captures()` returns the six capture
+sheets joined, one row per capture, which is the shape every analysis I have written
+in the past five years started by reconstructing by hand. It is ordinary PostgreSQL
+underneath, so anything that speaks SQL can read it, and **Database → Download
+.xlsx** gives the whole thing back as a workbook with the original sheets and
+columns, the sensible way to keep your own copy, and a deliberate guarantee that
+nothing about this is a one-way door.
+
+Beyond that: the mtDNA tables are waiting to be filled, the known problems above
+are a to-do list rather than a disclaimer, and the next field season will be the
+first one that goes in as a CSV upload instead of a copy-paste. If that works, the
+whole exercise will have paid for itself.
+
+The software is MIT-licensed and has a `CITATION.cff`, but the licence covers the
+code only as the iguana records are not part of it. If you work on *Cyclura* and
+either the data or the machinery would be useful to you, write to me.
+
+Did you like this post? Drop a comment down here or let me know by e-mail what you
+think of it, or if you have questions or curiosities. Till next time.
+
+Cheers
