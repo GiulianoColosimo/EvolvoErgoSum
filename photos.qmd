@@ -1,6 +1,6 @@
 ---
 title: "Photos"
-subtitle: "Things I pointed a camera at, mostly in the field"
+subtitle: "Things I point a camera at when I travel"
 author:
   - name: Giuliano Colosimo
     orcid: 0000-0002-0485-9758
@@ -10,13 +10,24 @@ toc: true
 lightbox: auto
 ---
 
+## Where I've been
+
+The places I traveled to. The globe turns on its
+own; drag it to look around, zoom in, and click a dot or a country to see
+its name. 
+
 When I travel, for pleasure or for work, I like to take pictures. I shoot with
 a Canon EOS-77D and a few different lenses, though I would be lying if I said
-my phone were not easier — and sometimes surprisingly good. Below is a
-selection of the ones I like most. Click any image to open it full size.
+my phone were not easier, and sometimes surprisingly good. Below is a
+selection of the pics I like most. Click any image to open it full size.
 
 Pictures with me as the subject were taken by colleagues and friends; where I
 remember who, the credit is in the caption.
+
+```{=html}
+<iframe src="assets/globe/globe.html" class="globe-frame"
+        title="Places I've visited" loading="lazy"></iframe>
+```
 
 ## From the field
 

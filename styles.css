@@ -353,6 +353,18 @@ a.pub-status--link {
   text-align: left;
 }
 
+/* Spinning globe of places visited (assets/globe/globe.html, made by
+   export_globe.R in the trips project). Square on phones, capped on desktop. */
+.globe-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  max-height: 520px;
+  border: 0;
+  border-radius: .4rem;
+  margin: 1.5rem 0 2.5rem;
+}
+
 /* --- "Now" page ---------------------------------------------------------- */
 
 .now-updated {

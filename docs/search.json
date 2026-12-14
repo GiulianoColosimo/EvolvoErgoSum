@@ -123,7 +123,7 @@
     "href": "photos.html",
     "title": "Photos",
     "section": "",
-    "text": "When I travel, for pleasure or for work, I like to take pictures. I shoot with a Canon EOS-77D and a few different lenses, though I would be lying if I said my phone were not easier — and sometimes surprisingly good. Below is a selection of the ones I like most. Click any image to open it full size.\nPictures with me as the subject were taken by colleagues and friends; where I remember who, the credit is in the caption."
+    "text": "The places I traveled to. The globe turns on its own; drag it to look around, zoom in, and click a dot or a country to see its name.\nWhen I travel, for pleasure or for work, I like to take pictures. I shoot with a Canon EOS-77D and a few different lenses, though I would be lying if I said my phone were not easier, and sometimes surprisingly good. Below is a selection of the pics I like most. Click any image to open it full size.\nPictures with me as the subject were taken by colleagues and friends; where I remember who, the credit is in the caption."
   },
   {
     "objectID": "photos.html#from-the-field",
@@ -635,5 +635,12 @@
     "title": "Thirty years of Cyclura carinata records, finally online",
     "section": "Where this goes next",
     "text": "Where this goes next\nThe data model is now stable enough that the analyses can stop beginning with twenty minutes of spreadsheet wrangling. build_captures() returns the six capture sheets joined, one row per capture, which is the shape every analysis I have written in the past five years started by reconstructing by hand. It is ordinary PostgreSQL underneath, so anything that speaks SQL can read it, and Database → Download .xlsx gives the whole thing back as a workbook with the original sheets and columns, the sensible way to keep your own copy, and a deliberate guarantee that nothing about this is a one-way door.\nBeyond that: the mtDNA tables are waiting to be filled, the known problems above are a to-do list rather than a disclaimer, and the next field season will be the first one that goes in as a CSV upload instead of a copy-paste. If that works, the whole exercise will have paid for itself.\nThe software is MIT-licensed and has a CITATION.cff, but the licence covers the code only as the iguana records are not part of it. If you work on Cyclura and either the data or the machinery would be useful to you, write to me.\nDid you like this post? Drop a comment down here or let me know by e-mail what you think of it, or if you have questions or curiosities. Till next time.\nCheers"
+  },
+  {
+    "objectID": "photos.html#where-ive-been",
+    "href": "photos.html#where-ive-been",
+    "title": "Photos",
+    "section": "",
+    "text": "The places I traveled to. The globe turns on its own; drag it to look around, zoom in, and click a dot or a country to see its name.\nWhen I travel, for pleasure or for work, I like to take pictures. I shoot with a Canon EOS-77D and a few different lenses, though I would be lying if I said my phone were not easier, and sometimes surprisingly good. Below is a selection of the pics I like most. Click any image to open it full size.\nPictures with me as the subject were taken by colleagues and friends; where I remember who, the credit is in the caption."
   }
 ]
