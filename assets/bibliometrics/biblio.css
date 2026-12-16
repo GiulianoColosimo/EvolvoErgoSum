@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Charts drawn by biblio.js (works per year, collaboration map).
+   Every colour is one of the site's --ees-* custom properties (theme.scss,
+   theme-dark.scss), so the charts follow the light/dark toggle.
+   ========================================================================== */
+
+.bib {
+  margin: 1.2rem 0 1.6rem;
+  color: var(--ees-muted);
+}
+
+.bib-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.bib-svg text {
+  fill: var(--ees-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bib-grid { stroke: var(--ees-rule); stroke-width: 1; shape-rendering: crispEdges; }
+.bib-axis { stroke: var(--ees-muted); stroke-opacity: .55; stroke-width: 1; shape-rendering: crispEdges; }
+
+/* Works per year */
+.bib-bar  { fill: var(--ees-accent); pointer-events: none; transition: fill-opacity .15s ease; }
+.bib-dim  { fill-opacity: .28; }
+.bib-hit  { fill: transparent; cursor: pointer; outline: none; }
+.bib-hit[role="presentation"] { cursor: default; }
+.bib-hit:hover,
+.bib-hit:focus-visible,
+.bib-hit.bib-on { fill: var(--ees-tint); }
+.bib-hit:focus-visible { stroke: var(--ees-accent); stroke-width: 1.5; }
+
+/* Collaboration map */
+.bib-map .bib-land {
+  fill: var(--ees-rule);
+  stroke: var(--bs-body-bg);
+  stroke-width: .6px;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+.bib-map .bib-collab { fill: var(--ees-accent); cursor: pointer; }
+/* Dark mode: the rule colour sits too close to the lightest green step, so
+   countries without co-authors drop back to the card surface instead. */
+body.quarto-dark .bib-map .bib-land:not(.bib-collab) { fill: var(--ees-surface); }
+.bib-map .bib-dot {
+  fill: var(--ees-accent);
+  stroke: var(--bs-body-bg);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.bib-map .bib-dot-hit { fill: transparent; cursor: pointer; }
+.bib-map .bib-hover { stroke: var(--bs-body-color); stroke-width: 1.5px; }
+
+.bib-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .9rem;
+  margin-top: .6rem;
+  font-size: .85rem;
+}
+.bib-legend-item { display: inline-flex; align-items: center; gap: .35rem; }
+.bib-swatch {
+  display: inline-block;
+  width: .85rem;
+  height: .85rem;
+  border-radius: 2px;
+  background: var(--ees-accent);
+}
+
+.bib-list {
+  margin: .6rem 0 0;
+  font-size: .9rem;
+  color: var(--bs-body-color);
+}
+
+.bib-note {
+  margin-top: .4rem;
+  font-size: .85rem;
+  color: var(--ees-muted);
+}
+
+/* Tooltip: lives on <body>, so it is never clipped by the page layout */
+.bib-tooltip {
+  position: fixed;
+  z-index: 1000;
+  max-width: 340px;
+  padding: .55rem .75rem;
+  border: 1px solid var(--ees-rule);
+  border-radius: .4rem;
+  background: var(--ees-surface);
+  color: var(--bs-body-color);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .16);
+  font-size: .82rem;
+  line-height: 1.4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .1s ease;
+}
+.bib-tooltip.bib-show { opacity: 1; }
+.bib-tooltip strong { font-family: var(--ees-font-display); font-size: 1.1rem; }
+.bib-tooltip ul { margin: .3rem 0 0; padding-left: 1rem; }
+.bib-tooltip li { margin: .2rem 0; }
+.bib-tip-muted { color: var(--ees-muted); }

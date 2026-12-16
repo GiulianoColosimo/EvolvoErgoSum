@@ -91,6 +91,28 @@ cat(sprintf(
 
 ## Published
 
+```{r pub-years, results='asis'}
+# Works per year, drawn by assets/bibliometrics/biblio.js from the same list
+# as below, so the two always agree. Clicking a year filters the list.
+journal <- function(v) {
+  if (is.null(v)) return("")
+  j <- regmatches(v, regexpr("\\*[^*]+\\*", v))
+  gsub("\\*", "", if (length(j)) j else v)
+}
+works <- lapply(pubs$published, function(p) list(
+  year  = p$year,
+  title = gsub("\\*", "", p$title),
+  venue = journal(field(p, "venue"))
+))
+works_json <- gsub("</", "<\\/", jsonlite::toJSON(works, auto_unbox = TRUE), fixed = TRUE)
+cat('```{=html}\n',
+    '<link rel="stylesheet" href="assets/bibliometrics/biblio.css">\n',
+    '<div class="bib" data-bib="pub-years" data-bib-data="pub-years-data" data-bib-filter="pub-filter"></div>\n',
+    '<script type="application/json" id="pub-years-data">', works_json, '</script>\n',
+    '<script src="assets/bibliometrics/biblio.js" defer></script>\n',
+    '```\n', sep = "")
+```
+
 ```{=html}
 <label class="visually-hidden" for="pub-filter">Filter publications</label>
 <input type="search" id="pub-filter" class="pub-filter"
@@ -154,19 +176,27 @@ I have reviewed for the following journals:
   const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
   const items = Array.from(list.querySelectorAll('.pub-item'))
-    .map(el => ({ el: el, text: norm(el.textContent) }));
+    .map(el => ({
+      el: el,
+      text: norm(el.textContent),
+      year: (el.querySelector('.pub-when') || el).textContent.trim()
+    }));
 
   box.addEventListener('input', function () {
     const q = norm(box.value.trim());
+    // A bare year ("2024") matches the year column only, not page numbers or DOIs.
+    const isYear = /^\d{4}$/.test(q);
     let shown = 0;
     items.forEach(function (item) {
-      const hit = q === '' || item.text.includes(q);
+      const hit = q === '' || (isYear ? item.year === q : item.text.includes(q));
       item.el.hidden = !hit;
       if (hit) shown++;
     });
     status.textContent = q === ''
       ? ''
-      : shown + ' of ' + items.length + ' published works match “' + box.value.trim() + '”';
+      : isYear
+        ? shown + ' of ' + items.length + ' published works are from ' + q
+        : shown + ' of ' + items.length + ' published works match “' + box.value.trim() + '”';
   });
 })();
 </script>

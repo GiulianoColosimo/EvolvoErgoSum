@@ -103,3 +103,12 @@ Group](https://www.iucn-isg.org/), and much of my work is collaborative by
 necessity: island conservation crosses jurisdictions, disciplines, and
 institutions. If you are working on something adjacent, please
 [get in touch](contacts.qmd).
+
+```{=html}
+<!-- Drawn by assets/bibliometrics/biblio.js. collaborations.json is written by
+     the bibliometrics project (my-production.qmd) on each yearly render. -->
+<link rel="stylesheet" href="assets/bibliometrics/biblio.css">
+<div class="bib" data-bib="collab-map"
+     data-bib-src="assets/bibliometrics/collaborations.json"></div>
+<script src="assets/bibliometrics/biblio.js" defer></script>
+```
