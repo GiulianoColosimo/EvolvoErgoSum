@@ -265,6 +265,10 @@ in_review:
     and skin pigmentation'
   venue: '*Oecologia* - OECO-D-26-00698'
   status: under review
+- authors: 'Dykema, Z., **Colosimo, G.**, Gerber, G. P., Welch, M. E.'
+  title: 'Genetic perspectives on four successful conservation translocations of the Turks and Caicos rock iguana (*Cyclura carinata*)'
+  venue: '*Ecology and Evolution* - ECE-2026-12-03135'
+  status: under review
 in_progress:
 - authors: 'Wehsener, J. W., Alberts, A. C., Iverson, J. B., Knapp, C. R., Gerber, G. P., **Colosimo, G.**, Pasachnik, S. A., Mitchell, B. E., & Welch, M. E.'
   title: 'Movement ecology of West Indian rock iguanas: a systematic review'
@@ -273,10 +277,6 @@ in_progress:
 - authors: '**Colosimo, G.**, Gargano, M., Gerber, G. P., Carreras De León, R., & Pasachnik, S. A.'
   title: 'Eighty days apart: intrinsic allochrony masks adaptive trade-offs between competition and survival
     in endangered rock iguanas'
-  venue: '*Ecology and Evolution*'
-  status: in preparation
-- authors: 'Dykema, Z., **Colosimo, G.**, Gerber, G. P., Welch, M. E.'
-  title: 'Genetic perspectives on four successful conservation translocations of the Turks and Caicos rock iguana (*Cyclura carinata*)'
   venue: '*Ecology and Evolution*'
   status: in preparation
 - authors: Downes, J., Garizio, L., Campeiro, G., Suter, S., Zemp, C., Gentile, G., & **Colosimo, G.**
